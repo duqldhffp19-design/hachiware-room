@@ -452,6 +452,19 @@
   .bp.done .when b{color:#6f8a80}
   .bp.done .ttl{color:#5f7581}
   .bp.done .ttl small{color:#9aabb3}
+  /* 블로그 일정 카드 — 누르면 상세 모달 */
+  .bp{cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+  .bp:hover{border-color:#cfe9ff;box-shadow:0 7px 18px rgba(74,159,224,.16);transform:translateY(-1px)}
+  .bp:active{transform:scale(.995)}
+  .bp:focus-visible{outline:3px solid rgba(126,196,255,.7);outline-offset:2px}
+  .bp .chev{
+    flex:none;align-self:center;width:22px;height:22px;border-radius:8px;
+    display:grid;place-items:center;font-size:14px;font-weight:900;line-height:1;
+    color:var(--sky-deep);background:#eef7ff;transition:all .18s ease;
+  }
+  .bp:hover .chev{background:var(--sky);color:#fff;transform:translateX(2px)}
+  .bp.done .chev{background:#e9f2ee;color:#6f8a80}
+  .chip.tap{background:#fff4e2;border-color:#f7e6c9;color:#b3711a}
   .bp .body{flex:1;min-width:0}
   .bp .ttl{font-size:13.5px;font-weight:800;color:#274050;letter-spacing:-.02em;line-height:1.35}
   .bp .ttl small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#93a7b8}
@@ -668,65 +681,10 @@
         <div class="bplan-rule">
           <span class="chip">주 3~4회</span>
           <span class="chip">체험단 ↔ 일상 교차</span>
+          <span class="chip tap">👆 카드를 누르면 상세</span>
         </div>
 
-        <div class="bplan">
-          <div class="bp done">
-            <div class="when"><b>12/2</b><span>수</span></div>
-            <div class="body">
-              <div class="ttl">속초 여행 1탄<small>12/2 발행 완료 · 일상 글</small></div>
-              <div class="tags"><span class="tg life">일상</span><span class="tg done">발행 완료</span></div>
-            </div>
-          </div>
-
-          <div class="bp">
-            <div class="when"><b>12/4</b><span>금</span></div>
-            <div class="body">
-              <div class="ttl">별담헤어<small>방학역 모발클리닉 · 12/4 10:40 예약 발행 · 발행 후 강남맛집 리뷰 URL 등록</small></div>
-              <div class="tags"><span class="tg trial">체험단</span><span class="tg now">예약 발행 10:40</span><span class="tg todo">URL 등록</span></div>
-            </div>
-          </div>
-
-          <div class="bp">
-            <div class="when"><b>12/6</b><span>일</span></div>
-            <div class="body">
-              <div class="ttl">명동분식<small>직접 결제한 한 끼 후기 · 12/6 10:50 예약 발행</small></div>
-              <div class="tags"><span class="tg mine">내돈내산</span><span class="tg now">예약 발행 10:50</span></div>
-            </div>
-          </div>
-
-          <div class="bp next">
-            <div class="when"><b>12/8</b><span>화</span></div>
-            <div class="body">
-              <div class="ttl">생생칼국수&amp;돈까스<small>12/5(토) 방문 후 작성 · 리뷰 마감 12/22</small></div>
-              <div class="tags"><span class="tg trial">체험단</span><span class="tg todo">방문 후 작성</span></div>
-            </div>
-          </div>
-
-          <div class="bp">
-            <div class="when"><b>12/10</b><span>목</span></div>
-            <div class="body">
-              <div class="ttl">속초 여행 2탄<small>12/10 10:10 예약 발행 · 발행 전 휴지통은 비우지 않기</small></div>
-              <div class="tags"><span class="tg life">일상</span><span class="tg now">예약 발행 10:10</span></div>
-            </div>
-          </div>
-
-          <div class="bp next">
-            <div class="when"><b>12/12</b><span>토</span></div>
-            <div class="body">
-              <div class="ttl">비춤안경 길음역점<small>12/8(화) 방문 후 작성 · 리뷰 마감 12/21</small></div>
-              <div class="tags"><span class="tg trial">체험단</span><span class="tg todo">방문 후 작성</span></div>
-            </div>
-          </div>
-
-          <div class="bp next">
-            <div class="when"><b>12/14</b><span>월</span></div>
-            <div class="body">
-              <div class="ttl">알뜰폰 0원 페이백 홈피드<small>원고 완성 · 직접 복붙 발행 예정</small></div>
-              <div class="tags"><span class="tg life">정보/일상</span><span class="tg ready">원고 완성</span><span class="tg todo">직접 복붙 발행</span></div>
-            </div>
-          </div>
-        </div>
+        <div class="bplan" id="bplanList"></div>
 
         <div class="bplan-note">🧹 블로그 정리 완료 — 임시저장에 남은 글은 없고, 예약 발행 3건(별담헤어 · 명동분식 · 속초 2탄)과 이미 발행한 글 모두 <b>가운데 정렬 · 나눔스퀘어 · 상단 매장 정보</b> 양식으로 통일했어요.</div>
       </section>
@@ -1178,6 +1136,135 @@
   });
   listEl.appendChild(frag);
 
+  /* ---------------- 블로그 포스팅 일정 데이터 (카드·상세 모달 공용) ---------------- */
+  /* 카드와 상세 모달이 이 배열 하나에서 나온다. 일정·상태·체크포인트는 여기만 고치면 된다. */
+  var POSTS = [
+    {
+      id:"sokcho1", date:"2026-12-02", day:"12/2", dow:"수", cls:"done",
+      title:"속초 여행 1탄", sub:"12/2 발행 완료 · 일상 글",
+      kind:"일상", state:"발행 완료", when:"12/2(수) 발행 완료",
+      tags:[["life","일상"],["done","발행 완료"]],
+      format:"가운데 정렬 · 나눔스퀘어 · 상단 매장 정보(영업시간·주차·금액대) — 공통 양식으로 발행됨",
+      points:[
+        "발행 완료 — 남은 작업 없음",
+        "구성: 히응커피 · 황가네손칼국수 / 사진 7장 · 지도 카드 2개 · 해시태그 14개",
+        "체크리스트의 '속초 여행 1탄 발행 완료 (12/2)'도 완료 처리돼 있어요"
+      ]
+    },
+    {
+      id:"byuldamm", date:"2026-12-04", day:"12/4", dow:"금", cls:"",
+      title:"별담헤어", sub:"방학역 모발클리닉 · 12/4 10:40 예약 발행 · 발행 후 강남맛집 리뷰 URL 등록",
+      kind:"체험단", state:"예약 발행 설정 완료", when:"12/4(금) 10:40 예약 발행 (12/3 설정 완료)",
+      tags:[["trial","체험단"],["now","예약 발행 10:40"],["todo","URL 등록"]],
+      format:"가운데 정렬 · 나눔스퀘어 · 상단 매장 정보 / 체험단 글이라 스폰서 배너·지도 링크 필수",
+      points:[
+        "12/3 예약 발행 설정 완료 — 12/4 10:40 자동 발행, 발행 여부만 확인하면 돼요",
+        "발행 후 강남맛집 캠페인에 블로그 리뷰 URL 등록 (미등록이면 리뷰 미완료 처리)",
+        "리뷰 마감 12/17(목)",
+        "미션: 사진 15장 이상(동영상 포함) · 본문 1,000자 이상 · 지정 키워드 6개(제목 1회·본문 3회 이상) · 스폰서 배너 최상단 · 지도 링크",
+        "방문은 12/2 모발클리닉으로 완료 — 염색 추가금은 기장에 따라 달라질 수 있어요"
+      ]
+    },
+    {
+      id:"myeongdong", date:"2026-12-06", day:"12/6", dow:"일", cls:"",
+      title:"명동분식", sub:"직접 결제한 한 끼 후기 · 12/6 10:50 예약 발행",
+      kind:"내돈내산", state:"예약 발행 설정 완료", when:"12/6(일) 10:50 예약 발행 (12/3 설정 완료)",
+      tags:[["mine","내돈내산"],["now","예약 발행 10:50"]],
+      format:"가운데 정렬 · 나눔스퀘어 · 상단 매장 정보 / 내돈내산 글이라 스폰서 배너 없이 작성",
+      points:[
+        "12/3 예약 발행 설정 완료 — 12/6 10:50 자동 발행",
+        "체험단 미션이 없는 글이라 발행 여부만 가볍게 확인하면 끝",
+        "구성: 사진 9장 · 동영상 1개 · 상단 매장 정보",
+        "발행 후 대시보드 일정표 카드를 '발행 완료'로 바꿔두면 돼요"
+      ]
+    },
+    {
+      id:"noodle", date:"2026-12-08", day:"12/8", dow:"화", cls:"next",
+      title:"생생칼국수&돈까스", sub:"12/5(토) 방문 후 작성 · 리뷰 마감 12/22",
+      kind:"체험단", state:"방문 후 작성 예정", when:"12/5(토) 방문 → 12/8(화) 작성·발행",
+      tags:[["trial","체험단"],["todo","방문 후 작성"]],
+      format:"가운데 정렬 · 나눔스퀘어 · 상단 매장 정보 / 스폰서 배너·지도 링크 필수",
+      points:[
+        "12/5(토) 방문 예약 확정 — 방문 후 사진·본문 정리해서 12/8 발행",
+        "리뷰 마감 12/22(화) · 결과 발표 12/23(수)",
+        "발행 후 캠페인에 블로그 리뷰 URL 등록",
+        "미션: 사진 15장 이상(동영상 포함) · 본문 1,000자 이상 · 지정 키워드 4개 · 업체 요청 문구(해장과 육식의 조합·가성비·오후 1인 혼술) · 스폰서 배너 최상단 · 지도 링크",
+        "제공: 칼국수+돈까스 / 얼큰김치칼국수+돈까스 2세트 — 일요일 방문 불가"
+      ]
+    },
+    {
+      id:"sokcho2", date:"2026-12-10", day:"12/10", dow:"목", cls:"",
+      title:"속초 여행 2탄", sub:"12/10 10:10 예약 발행 · 발행 전 휴지통은 비우지 않기",
+      kind:"일상", state:"예약 발행 설정 완료", when:"12/10(목) 10:10 예약 발행 (12/3 설정 완료)",
+      tags:[["life","일상"],["now","예약 발행 10:10"]],
+      format:"가운데 정렬 · 나눔스퀘어 · 상단 매장 정보 / 일상 글이라 스폰서 배너 없음",
+      points:[
+        "12/3 예약 발행 설정 완료 — 12/10 10:10 자동 발행",
+        "발행 전까지 블로그 휴지통을 비우면 안 돼요 (지난 발행본 복제·검증용 원본)",
+        "발행 시 주제·대표사진·해시태그를 한 번 더 확인",
+        "구성: 칠성조선소 · 호두잡화점 · 과자의성 · 회가 / 사진 6장 · 동영상 1개 · 장소 카드 4개"
+      ]
+    },
+    {
+      id:"bichum", date:"2026-12-12", day:"12/12", dow:"토", cls:"next",
+      title:"비춤안경 길음역점", sub:"12/8(화) 방문 후 작성 · 리뷰 마감 12/21",
+      kind:"체험단", state:"방문 후 작성 예정", when:"12/8(화) 방문 → 12/12(토) 작성·발행",
+      tags:[["trial","체험단"],["todo","방문 후 작성"]],
+      format:"가운데 정렬 · 나눔스퀘어 · 상단 매장 정보 / 스폰서 배너·지도 링크 필수",
+      points:["12/8(화) 방문 후 사진·본문 정리해서 12/12 발행",
+        "리뷰 마감 12/21(월)",
+        "발행 후 캠페인에 블로그 리뷰 URL 등록",
+        "예약할 때 7만 원권 / 10만 원 상당 다초점렌즈 중 하나를 꼭 지정",
+        "미션: 사진 15장 이상 · 본문 1,000자 이상 · 지정 키워드 5개 · 스폰서 배너 최상단 · 지도 링크 · 콘텐츠 6개월 유지",
+        "근시억제렌즈는 성인 불가 · 초과금액은 본인 부담 · 길음역 지하 상가"
+      ]
+    },
+    {
+      id:"alttephone", date:"2026-12-14", day:"12/14", dow:"월", cls:"next",
+      title:"알뜰폰 0원 페이백 홈피드", sub:"원고 완성 · 직접 복붙 발행 예정",
+      kind:"정보/일상", state:"원고 완성 · 직접 복붙 발행", when:"12/14(월) 직접 복붙 발행 예정",
+      tags:[["life","정보/일상"],["ready","원고 완성"],["todo","직접 복붙 발행"]],
+      format:"가운데 정렬 · 나눔스퀘어 · 상단 정보 블록 유지 / 홈피드 노출용 대표사진·해시태그 확인",
+      points:[
+        "원고 완성 — 공주님이 직접 복붙해서 발행하는 글",
+        "붙여넣은 뒤 가운데 정렬·나눔스퀘어·상단 정보가 깨지지 않았는지 확인",
+        "홈피드 노출용 대표사진과 해시태그 점검",
+        "발행 후 대시보드 일정표 상태를 '발행 완료'로 갱신"
+      ]
+    }
+  ];
+
+  var bplanEl = document.getElementById("bplanList");
+  var postFrag = document.createDocumentFragment();
+
+  POSTS.forEach(function(p){
+    var card = document.createElement("article");
+    card.className = "bp" + (p.cls ? " " + p.cls : "");
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-haspopup", "dialog");
+    card.setAttribute("aria-label", p.title + " 상세 정보 — " + p.kind + " · " + p.state);
+
+    card.innerHTML =
+      '<div class="when"><b>' + esc(p.day) + '</b><span>' + esc(p.dow) + '</span></div>' +
+      '<div class="body">' +
+        '<div class="ttl">' + esc(p.title) + '<small>' + esc(p.sub) + '</small></div>' +
+        '<div class="tags">' + p.tags.map(function(tgItem){ return '<span class="tg ' + tgItem[0] + '">' + esc(tgItem[1]) + '</span>'; }).join("") + '</div>' +
+      '</div>' +
+      '<span class="chev" aria-hidden="true">›</span>';
+
+    card.addEventListener("click", function(){ openPost(p, card); });
+    card.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar"){
+        e.preventDefault();
+        openPost(p, card);
+      }
+    });
+
+    postFrag.appendChild(card);
+  });
+  bplanEl.appendChild(postFrag);
+
   /* 탭 필터 */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var counts = {
@@ -1586,6 +1673,34 @@
     h += sec("⭐", "업체 요청사항 · 포스팅 미션", inner);
     h += '<p class="det-note">전화번호·상세 주소는 보안을 위해 넣지 않았어요. 예약 연락처는 밍콩에게 확인해 주세요.</p>';
     return h;
+  }
+
+  /* 블로그 포스팅 일정 — 상세 모달 */
+  function postDetailHtml(p){
+    var h = '<div class="specs">' +
+      '<div class="spec"><span>📅 예정 · 예약 일시</span><b>' + esc(p.when) + '</b></div>' +
+      '<div class="spec"><span>🏷️ 글 구분</span><b>' + esc(p.kind) + '</b></div>' +
+      '</div>';
+    h += sec("📌", "현재 상태", '<p>' + esc(p.state) + '</p>');
+    h += sec("✅", "핵심 체크포인트", listHtml(p.points));
+    h += sec("📝", "글쓰기 양식", '<p>' + esc(p.format) + '</p>');
+    h += '<p class="det-note">예약 연락처·상세 주소는 보안을 위해 넣지 않았어요. 확인이 필요하면 밍콩에게 물어봐 주세요.</p>';
+    return h;
+  }
+
+  function openPost(p, trigger){
+    var info = ddayInfo(p.date);
+    detailTitle.textContent = p.title;
+    detailArea.textContent = p.kind;
+    detailDesc.textContent = p.when + " · " + p.state;
+    detailDday.textContent = info.text;
+    detailDday.className = "dday " + info.cls;
+    detailBody.innerHTML = postDetailHtml(p);
+    sheetEl.scrollTop = 0;
+    lastTrialFocus = trigger || null;
+    modalEl.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    detailClose.focus();
   }
 
   function openDetail(t, trigger){
