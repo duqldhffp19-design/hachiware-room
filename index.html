@@ -1637,6 +1637,19 @@
     }
   }catch(e){}
 
+  /* 일회성 반영: 12/04 취소한 체험단(홈즈앤루팡·해옫 연남) 관련 항목을 저장된 목록에서도 지운다 */
+  var MIG_KEY3 = "hachiware-checklist-remove-cancelled-1204";
+  try{
+    if (!localStorage.getItem(MIG_KEY3)){
+      var beforeCnt = items.length;
+      items = items.filter(function(it){
+        return it.id !== "haed" && it.text.indexOf("해옫") < 0 && it.text.indexOf("홈즈앤루팡") < 0;
+      });
+      if (items.length !== beforeCnt) saveItems(items);
+      localStorage.setItem(MIG_KEY3, "1");
+    }
+  }catch(e){}
+
   var todoList = document.getElementById("todoList");
   var todoBar = document.getElementById("todoBar");
   var todoText = document.getElementById("todoProgressText");
