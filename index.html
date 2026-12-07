@@ -635,7 +635,7 @@
     </div>
   </div>
   <div class="hero-info">
-    <p class="eyebrow"><span class="live"></span><span id="todayLabel">2026년 12월 7일 월요일</span></p>
+    <p class="eyebrow"><span class="live"></span><span id="todayLabel">2026년 12월 8일 화요일</span></p>
     <h1>하치와레 <span>비서실</span></h1>
     <p class="lede">공주님이 챙길 것들, 하치와레가 한눈에 모아뒀어요.</p>
     <div class="dday-row" id="ddayRow"></div>
@@ -838,7 +838,7 @@
 <footer class="foot">
   하치와레 비서실 · 공주님 전용 페이지 🐾<br />
   체크리스트는 이 기기에만 저장돼요 · 홈 화면에 추가하면 앱처럼 열려요.<br />
-  <span style="opacity:.75">2026년 12월 7일 17:25 기준 정리 · 바뀔 때마다 업데이트</span>
+  <span style="opacity:.75">2026년 12월 8일 04:25 기준 정리 · 바뀔 때마다 업데이트</span>
 </footer>
 
 <div class="modal" id="detailModal" hidden>
@@ -1770,16 +1770,14 @@
   tlEl.appendChild(tlFrag);
 
   /* 히어로 D-day 칩 */
-  var todayChip = ddayInfo("2026-12-07");
-  var day8 = ddayInfo("2026-12-08");
+  var todayChip = ddayInfo("2026-12-08");
   var day9 = ddayInfo("2026-12-09");
   var visit10 = ddayInfo("2026-12-10");
   var visit12 = ddayInfo("2026-12-12");
   var visit13 = ddayInfo("2026-12-13");
   var chips = [
-    { label:"오늘 일정", value:"09:00 검색 재확인 · 10:30 서래왕차돌 발행 · 반지야놀자 발표", dd: todayChip.text, cls: todayChip.cls },
-    { label:"12/8 예약 발행·방문", value:"노원 롯데 10:30 · 비춤안경 방문", dd: day8.text, cls: day8.cls },
-    { label:"12/9 발행·발표", value:"생생칼국수 발행 · 링포유 발표", dd: day9.text, cls: day9.cls },
+    { label:"오늘 일정", value:"노원 롯데 10:30 · 비춤안경 방문 · 09:00 홈택스", dd: todayChip.text, cls: todayChip.cls },
+    { label:"12/9 발행·발표", value:"생생칼국수 10:20 · 링포유 발표", dd: day9.text, cls: day9.cls },
     { label:"12/10 발행·방문", value:"속초 2탄 10:10 · 힐링올바디 방문", dd: visit10.text, cls: visit10.cls },
     { label:"12/12 방문 확정", value:"삼구랭면 공릉도깨비시장점 🍜", dd: visit12.text, cls: visit12.cls },
     { label:"12/13 방문 확정", value:"타로카페디바 · 라익선 (종로 2곳)", dd: visit13.text, cls: visit13.cls }
